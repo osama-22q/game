@@ -46,7 +46,7 @@ const CHARS=[
 
 {name:'احمد حازم',e:'🧙',hp:90,speed:200,rate:.6,dmg:2.5,ab:'nova',abName:'الريحة الخضراء',cd:6,desc:'سحابة خضراء تدور حواليه وتؤثر على الأعداء القريبين'},
 {name:'محمود',e:'😠',hp:100,speed:215,rate:.45,dmg:2,ab:'rapid',abName:'انفجار الغضب',cd:7,desc:'ينفجر بطاقة قوية تؤثر على الأعداء القريبين'},
-{name:'عمر الهامي',e:'🛡️',hp:170,speed:180,rate:.7,dmg:2.5,ab:'shield',abName:'درع',cd:8,desc:'درع يمنع أي ضرر لمدة 3.5 ثانية'},
+{name:'عمر الهامي',e:'🤓',hp:170,speed:180,rate:.7,dmg:2.5,ab:'shield',abName:'درع',cd:8,desc:'درع يمنع أي ضرر لمدة 3.5 ثانية'},
 {name:'بوظو',e:'🧊',hp:100,speed:205,rate:.55,dmg:2.5,ab:'freeze',abName:'تجميد',cd:9,desc:'يجمد كل الأعداء 3 ثواني'}
 ];
 // أنواع الأعداء: rw = عملات، min = الثانية اللي يظهر فيها
@@ -124,7 +124,7 @@ if(js){ax+=js.dx;ay+=js.dy}const l=Math.hypot(ax,ay);if(l>1){ax/=l;ay/=l}
 p.mv=l>.05;if(l>.05){p.faceX=ax;p.faceY=ay}p.ph=(p.ph||0)+dt*(p.mv?(p.dash>0?22:11):3);p.ln=(p.ln||0)+(ax*.25-(p.ln||0))*Math.min(1,dt*10);if(p.dash>0)burst(p.x,p.y,'#e76f51',1,40);const s=p.spd*(p.dash>0?2.8:1);p.x=wp(p.x+ax*s*dt,WW);p.y=wp(p.y+ay*s*dt,HH);
 for(const k of['cd','inv','shield','dash','rapid','sh'])if(p[k]>0)p[k]-=dt;
 p.fire-=dt;if(p.fire<=0&&en.length){let n=null,nd=1e9;for(const e of en){const d=md(e.x,e.y);if(d<nd){nd=d;n=e}}
-if(nd<380){const a=Math.atan2(wd(n.y-p.y,HH),wd(n.x-p.x,WW));bl.push({x:p.x,y:p.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,d:p.dmg,life:.9,ball:ch.ab==='rocket',symbol:ci===1?'🎵':ci===2?'📚':null});p.fire=ch.rate/(p.rapid>0?3:1);p.sh=.12;p.sa=a}}
+if(nd<380){const a=Math.atan2(wd(n.y-p.y,HH),wd(n.x-p.x,WW));bl.push({x:p.x,y:p.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,d:p.dmg,life:.9,ball:ch.ab==='rocket',symbol:ci===1?'🎵':ci===2?'📚':ci===3?'👓':null});p.fire=ch.rate/(p.rapid>0?3:1);p.sh=.12;p.sa=a}}
 sp-=dt;if(sp<=0){sp=.6;if(gr.length<Math.min(60,45+Math.floor(t/40)+save.df*5))mkGroup()}
 hsT-=dt;if(hsT<=0){hsT=9;if(hs.length<8)mkHeart()}
 for(const h of hs)if(p.hp<p.maxhp&&md(h.x,h.y)<p.r+16){h.t=1;p.hp=Math.min(p.maxhp,p.hp+Math.max(20,p.maxhp*.25));fl.push({x:h.x,y:h.y,txt:'❤️+',life:.9})}
