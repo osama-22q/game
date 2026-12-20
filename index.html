@@ -94,9 +94,9 @@ function mkGroup(near){let x,y,k=0;if(near){const a=R(0,6.283),d=R(350,650);x=wp
 const g={hx:x,hy:y,tx:x,ty:y,wt:0,alert:false,min:1e9,n:1};gr.push(g);
 const n=6+Math.floor(Math.random()*10),av=TYPES.filter(T=>T.min<=t),sc=1+Math.floor(t/10)*.32;
 for(let j=0;j<n;j++){let r=Math.random()*av.reduce((s,_,i)=>s+TW[i],0),ti=0;while(r>TW[ti]&&ti<av.length-1){r-=TW[ti];ti++}const T=av[ti],hp=Math.round(T.hp*sc*DF[save.df]);
-en.push({g,T,x:wp(x+R(-50,50),WW),y:wp(y+R(-50,50),HH),hp,mhp:hp,sp:T.sp*(1+Math.min(t,300)/220),ox:R(-45,45),oy:R(-45,45),fz:0,d:0,rw:Math.round(T.rw*(1+Math.floor(t/90)*.5)),dmg:T.dmg*(1+Math.floor(t/60)*.12)})}}
+en.push({g,T,x:wp(x+R(-50,50),WW),y:wp(y+R(-50,50),HH),hp:Math.round(hp*enemyPower),mhp:Math.round(hp*enemyPower),sp:T.sp*(1+Math.min(t,300)/220)*(1+Math.min(.65,upgradePower*.016)),ox:R(-45,45),oy:R(-45,45),fz:0,d:0,rw:Math.round(T.rw*(1+Math.floor(t/90)*.5)),dmg:T.dmg*(1+Math.floor(t/60)*.12)*enemyPower})}}
 function mkHeart(){let x,y;do{x=Math.random()*WW;y=Math.random()*HH}while(md(x,y)<300);hs.push({x,y})}
-function start(i){ci=i;ch=CHARS[i];const U=k=>lv(i,k),mh=ch.hp*(1+.15*U('hp'));
+function start(i){ci=i;ch=CHARS[i];const U=k=>lv(i,k),upgradePower=U('hp')+U('dmg')+U('spd')+U('ab'),enemyPower=1+Math.min(1.4,upgradePower*.035),mh=ch.hp*(1+.15*U('hp'));
 p={maxhp:mh,hp:mh,dmg:ch.dmg*(1+.15*U('dmg')),spd:ch.speed*(1+.06*U('spd')),pw:1+.1*U('ab'),cdm:1-.04*U('ab'),x:WW/2,y:HH/2,r:18,cd:0,fire:0,inv:0,shield:0,dash:0,rapid:0};
 en=[];gr=[];hs=[];bl=[];rockets=[];fx=[];fl=[];pt=[];t=0;kills=0;earn=0;paused=false;sp=0;hsT=40;run=true;last=performance.now();
 for(let k=0;k<45;k++)mkGroup(k<5);
@@ -132,8 +132,8 @@ hs=hs.filter(h=>!h.t);
 for(const g of gr){g.min=1e9;g.n=0}
 for(const e of en){e.d=md(e.x,e.y);e.g.n++;if(e.d<e.g.min)e.g.min=e.d}
 gr=gr.filter(g=>g.n>0);
-for(const g of gr){if(g.min<500)g.alert=true;else if(g.min>1000)g.alert=false;g.wt-=dt;if(g.wt<=0){g.wt=R(3,6);g.tx=wp(g.hx+R(-260,260),WW);g.ty=wp(g.hy+R(-260,260),HH)}}
-for(const e of en){if(e.hit>0)e.hit-=dt;if(e.fz>0){e.fz-=dt;continue}let tx,ty,v=e.sp;if(e.g.alert){tx=p.x;ty=p.y}else{tx=e.g.tx+e.ox;ty=e.g.ty+e.oy;v*=.35}
+for(const g of gr){if(g.min<500)g.alert=true;else if(g.min>1500)g.alert=false;g.wt-=dt;if(g.wt<=0){g.wt=R(3,6);g.tx=wp(g.hx+R(-260,260),WW);g.ty=wp(g.hy+R(-260,260),HH)}}
+for(const e of en){if(e.hit>0)e.hit-=dt;if(e.fz>0){e.fz-=dt;continue}let tx,ty,v=e.sp;if(e.g.alert){tx=p.x;ty=p.y;if(e.d>260)v*=1.5}else{tx=e.g.tx+e.ox;ty=e.g.ty+e.oy;v*=.35}
 const dx=wd(tx-e.x,WW),dy=wd(ty-e.y,HH),dd=Math.hypot(dx,dy);if(dd>4){e.x=wp(e.x+dx/dd*v*dt,WW);e.y=wp(e.y+dy/dd*v*dt,HH)}
 if(e.d<e.T.r+p.r&&p.inv<=0&&p.shield<=0){p.hp-=e.dmg;p.inv=.6;burst(p.x,p.y,'#ef476f',8,150);if(save.vib&&navigator.vibrate)navigator.vibrate(40)}}
 for(const b of bl){b.x=wp(b.x+b.vx*dt,WW);b.y=wp(b.y+b.vy*dt,HH);b.life-=dt;for(const e of en)if(b.life>0&&Math.hypot(wd(b.x-e.x,WW),wd(b.y-e.y,HH))<e.T.r+4){e.hp-=b.d;e.g.alert=true;e.hit=.12;burst(b.x,b.y,'#fff',3,90);b.life=0}}
