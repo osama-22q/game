@@ -66,7 +66,7 @@ const coinImg=new Image();coinImg.src=CO;
 const cn=n=>`<img class="cn" src="${CO}" alt="">${n}`;
 let W,H,D;function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
 addEventListener('resize',rs);rs();
-let ch,ci=0,p,en,gr,hs,hsT,bl,rockets=[],fx,fl,pt=[],t,kills,sp,run=false,last=0,earn=0,paused=false,inGame=false,upgradePower=0,enemyPower=1,chests=[],chestTimer=60,bossSpawned=false,bossRef=null,chestOpen=false;const keys={};let js=null;
+let ch,ci=0,p,en,gr,hs,hsT,bl,rockets=[],fx,fl,pt=[],t,kills,sp,run=false,last=0,earn=0,paused=false,inGame=false,upgradePower=0,enemyPower=1,chests=[],chestTimer=10,bossSpawned=false,bossRef=null,chestOpen=false;const keys={};let js=null;
 const R=(a,b)=>a+Math.random()*(b-a);
 const md=(x,y)=>Math.hypot(wd(x-p.x,WW),wd(y-p.y,HH));
 let save={coins:0,up:{},df:1,vib:1};
@@ -105,7 +105,7 @@ en=[];gr=[];hs=[];bl=[];rockets=[];fx=[];fl=[];pt=[];chests=[];chestTimer=60;bos
 for(let k=0;k<45;k++)mkGroup(k<5);
 $('menu').classList.add('h');$('over').classList.add('h');ab.style.display='flex';pb.style.display='block';requestAnimationFrame(loop)}
 $('again').onclick=()=>start(ci);$('back').onclick=()=>{$('over').classList.add('h');menu();$('menu').classList.remove('h')};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.code==='Space'){e.preventDefault();useAb()}if((e.key==='Escape'||e.key.toLowerCase()==='p')&&run){paused?closeP():openP(true)}});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key.toLowerCase()==='e'){if(run&&!paused&&!chestOpen){e.preventDefault();let bi=-1,bd=145;for(let j=0;j<chests.length;j++){const d=md(chests[j].x,chests[j].y);if(d<bd){bd=d;bi=j}}if(bi>=0)openChest(bi)}}if(e.code==='Space'){e.preventDefault();if(run&&!paused&&chests.length&&md(chests[0].x,chests[0].y)<145)openChest(0);else useAb()}if((e.key==='Escape'||e.key.toLowerCase()==='p')&&run){paused?closeP():openP(true)}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 ab.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();useAb()});
 cv.addEventListener('touchstart',e=>{e.preventDefault();if(js)return;const T=e.changedTouches[0];js={id:T.identifier,x:T.clientX,y:T.clientY,dx:0,dy:0}},{passive:false});
@@ -114,7 +114,7 @@ const te=e=>{for(const T of e.changedTouches)if(js&&T.identifier===js.id)js=null
 cv.addEventListener('touchend',te);cv.addEventListener('touchcancel',te);
 function ring(r,c){fx.push({r:20,max:r,c,life:.4})}
 function burst(x,y,c,n,s){for(let i=0;i<n;i++){const a=R(0,6.283),v=R(s*.4,s);pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.5,max:.5,c,r:R(2,4)})}}
-function openChest(){if(chestOpen||!run)return;chestOpen=true;paused=true;const opts=[{e:'👟',n:'سرعة الحركة',d:'زود سرعة الحركة 15%',f:()=>p.spd*=1.15},{e:'💥',n:'ضرر أعلى',d:'زود ضرر الطلقات 20%',f:()=>p.dmg*=1.2},{e:'⚡',n:'طلقات أسرع',d:'زود سرعة إطلاق الطلقات 20%',f:()=>p.rate*=.8},{e:'❤️',n:'صحة إضافية',d:'زود صحتك القصوى 20 واستعدها',f:()=>{p.maxhp+=20;p.hp=Math.min(p.maxhp,p.hp+20)}},{e:'🎯',n:'طلقات أقوى',d:'زود سرعة الطلقات 25%',f:()=>p.bulletSpeed*=1.25},{e:'🛡️',n:'تحمل أكبر',d:'قلل ضرر الأعداء 10%',f:()=>p.damageTaken*=.9}];const picked=[];while(picked.length<3){const z=opts[Math.floor(Math.random()*opts.length)];if(!picked.includes(z))picked.push(z)}const box=$('chestChoices');box.innerHTML='';picked.forEach(z=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="e">${z.e}</div><b>${z.n}</b><small>${z.d}</small>`;b.onclick=()=>{z.f();chestOpen=false;chests.shift();$('chest').classList.add('h');paused=false;last=performance.now()};box.appendChild(b)});$('chest').classList.remove('h')}
+function openChest(chestIndex=0){if(chestOpen||!run||!chests[chestIndex])return;chestOpen=true;paused=true;const opts=[{e:'👟',n:'سرعة الحركة',d:'زود سرعة الحركة 15%',f:()=>p.spd*=1.15},{e:'💥',n:'ضرر أعلى',d:'زود ضرر الطلقات 20%',f:()=>p.dmg*=1.2},{e:'⚡',n:'طلقات أسرع',d:'زود سرعة إطلاق الطلقات 20%',f:()=>p.rate*=.8},{e:'❤️',n:'صحة إضافية',d:'زود صحتك القصوى 20 واستعدها',f:()=>{p.maxhp+=20;p.hp=Math.min(p.maxhp,p.hp+20)}},{e:'🎯',n:'طلقات أقوى',d:'زود سرعة الطلقات 25%',f:()=>p.bulletSpeed*=1.25},{e:'🛡️',n:'تحمل أكبر',d:'قلل ضرر الأعداء 10%',f:()=>p.damageTaken*=.9}];const picked=[];while(picked.length<3){const z=opts[Math.floor(Math.random()*opts.length)];if(!picked.includes(z))picked.push(z)}const box=$('chestChoices');box.innerHTML='';picked.forEach(z=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="e">${z.e}</div><b>${z.n}</b><small>${z.d}</small>`;b.onclick=()=>{z.f();chestOpen=false;chests.splice(chestIndex,1);$('chest').classList.add('h');paused=false;last=performance.now()};box.appendChild(b)});$('chest').classList.remove('h')}
 function useAb(){if(!run||paused||p.cd>0)return;p.cd=ch.cd*p.cdm;const w=p.pw;burst(p.x,p.y,'#fff',14,220);
 if(ch.ab==='dash'){p.dash=.35*w;p.inv=.5*w;ring(60,'#e76f51')}
 else if(ch.ab==='nova'){const Rr=230*(1+(w-1)*.5);en.forEach(e=>{if(md(e.x,e.y)<Rr){e.hp-=p.dmg*6*w;e.g.alert=true}});if(ci===1){ring(Rr,'#39d353');ring(Rr*.72,'#8cff66');for(let j=0;j<30;j++){const a=R(0,6.283),d=R(20,Rr);pt.push({x:wp(p.x+Math.cos(a)*d,WW),y:wp(p.y+Math.sin(a)*d,HH),vx:Math.cos(a)*R(10,60),vy:Math.sin(a)*R(10,60),life:1.1,max:1.1,c:'#55dd55',r:R(5,11)})}}else ring(Rr,'#b388ff')}
@@ -130,7 +130,7 @@ for(const k of['cd','inv','shield','dash','rapid','sh'])if(p[k]>0)p[k]-=dt;
 p.fire-=dt;if(p.fire<=0&&en.length){let n=null,nd=1e9;for(const e of en){const d=md(e.x,e.y);if(d<nd){nd=d;n=e}}
 if(nd<380){const a=Math.atan2(wd(n.y-p.y,HH),wd(n.x-p.x,WW));bl.push({x:p.x,y:p.y,vx:Math.cos(a)*p.bulletSpeed,vy:Math.sin(a)*p.bulletSpeed,d:p.dmg,life:.9,ball:ch.ab==='rocket',symbol:ci===1?'🎵':ci===2?'📚':ci===3?'👓':ci===4?'👃':null});p.fire=p.rate/(p.rapid>0?3:1);p.sh=.12;p.sa=a}}
 sp-=dt;if(sp<=0){sp=.3;if(gr.length<Math.min(110,70+Math.floor(t/22)+save.df*7))mkGroup()}
-if(!bossSpawned&&t>=120)spawnBoss();if(t>=chestTimer){if(chests.length<3)spawnChest();chestTimer+=35}if(chests.length&&md(chests[0].x,chests[0].y)<85&&(keys.e||keys.enter||keys[' '])){keys.e=keys.enter=keys[' ']=0;openChest()}
+if(!bossSpawned&&t>=20)spawnBoss();if(t>=chestTimer){if(chests.length<3)spawnChest();chestTimer+=35}if(chests.length&&md(chests[0].x,chests[0].y)<145&&(keys.e||keys.enter||keys[' '])){keys.e=keys.enter=keys[' ']=0;openChest(0)}
 hsT-=dt;if(hsT<=0){hsT=9;if(hs.length<8)mkHeart()}
 for(const h of hs)if(p.hp<p.maxhp&&md(h.x,h.y)<p.r+16){h.t=1;p.hp=Math.min(p.maxhp,p.hp+Math.max(20,p.maxhp*.25));fl.push({x:h.x,y:h.y,txt:'❤️+',life:.9})}
 hs=hs.filter(h=>!h.t);
@@ -156,7 +156,7 @@ for(let x=ox-Math.ceil(W/200)*100;x<=W/2;x+=100){ctx.moveTo(x,-H/2);ctx.lineTo(x
 ctx.textAlign='center';ctx.textBaseline='middle';
 const vis=(x,y,m)=>{const dx=wd(x-p.x,WW),dy=wd(y-p.y,HH);return Math.abs(dx)<W/2+m&&Math.abs(dy)<H/2+m?[dx,dy]:null};
 ctx.font='22px serif';for(const h of hs){const v=vis(h.x,h.y,30);if(v)ctx.fillText('❤️',v[0],v[1]+Math.sin(t*4+h.x)*3)}
-for(const box of chests){const v=vis(box.x,box.y,65);if(v){ctx.font='38px serif';ctx.fillText('🎁',v[0],v[1]);ctx.fillStyle='#ffd166';ctx.font='bold 13px system-ui';ctx.fillText(md(box.x,box.y)<100?'اضغط E لفتح الصندوق':'صندوق تطوير',v[0],v[1]+34)}}
+for(const box of chests){const v=vis(box.x,box.y,65);if(v){ctx.font='38px serif';ctx.fillText('🎁',v[0],v[1]);ctx.fillStyle='#ffd166';ctx.font='bold 13px system-ui';ctx.fillText(md(box.x,box.y)<145?'اضغط E لفتح الصندوق':'صندوق تطوير',v[0],v[1]+34)}}
 for(const e of en){const v=vis(e.x,e.y,e.boss?90:60);if(!v)continue;const T=e.T,x=v[0],y=v[1];
 {const fz=e.fz>0,ph=t*(e.g.alert?9:4)+e.x*.05,bb=fz?0:Math.sin(ph)*3,pu=fz?1:1+Math.sin(ph*2)*.06,bat=T.e==='🦇'&&!fz?1+Math.sin(t*25+e.x)*.3:1,hz=e.hit>0?1.25:1;
 
