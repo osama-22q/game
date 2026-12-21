@@ -130,7 +130,7 @@ for(const k of['cd','inv','shield','dash','rapid','sh'])if(p[k]>0)p[k]-=dt;
 p.fire-=dt;if(p.fire<=0&&en.length){let n=null,nd=1e9;for(const e of en){const d=md(e.x,e.y);if(d<nd){nd=d;n=e}}
 if(nd<380){const a=Math.atan2(wd(n.y-p.y,HH),wd(n.x-p.x,WW));bl.push({x:p.x,y:p.y,vx:Math.cos(a)*p.bulletSpeed,vy:Math.sin(a)*p.bulletSpeed,d:p.dmg,life:.9,ball:ch.ab==='rocket',symbol:ci===1?'🎵':ci===2?'📚':ci===3?'👓':ci===4?'👃':null});p.fire=p.rate/(p.rapid>0?3:1);p.sh=.12;p.sa=a}}
 sp-=dt;if(sp<=0){sp=.3;if(gr.length<Math.min(110,70+Math.floor(t/22)+save.df*7))mkGroup()}
-if(!bossSpawned&&t>=120)spawnBoss();if(t>=chestTimer){if(chests.length<3)spawnChest();chestTimer+=35}if(chests.length&&md(chests[0].x,chests[0].y)<52&&(keys.e||keys.enter)){keys.e=keys.enter=0;openChest()}
+if(!bossSpawned&&t>=120)spawnBoss();if(t>=chestTimer){if(chests.length<3)spawnChest();chestTimer+=35}if(chests.length&&md(chests[0].x,chests[0].y)<85&&(keys.e||keys.enter||keys[' '])){keys.e=keys.enter=keys[' ']=0;openChest()}
 hsT-=dt;if(hsT<=0){hsT=9;if(hs.length<8)mkHeart()}
 for(const h of hs)if(p.hp<p.maxhp&&md(h.x,h.y)<p.r+16){h.t=1;p.hp=Math.min(p.maxhp,p.hp+Math.max(20,p.maxhp*.25));fl.push({x:h.x,y:h.y,txt:'❤️+',life:.9})}
 hs=hs.filter(h=>!h.t);
@@ -156,7 +156,7 @@ for(let x=ox-Math.ceil(W/200)*100;x<=W/2;x+=100){ctx.moveTo(x,-H/2);ctx.lineTo(x
 ctx.textAlign='center';ctx.textBaseline='middle';
 const vis=(x,y,m)=>{const dx=wd(x-p.x,WW),dy=wd(y-p.y,HH);return Math.abs(dx)<W/2+m&&Math.abs(dy)<H/2+m?[dx,dy]:null};
 ctx.font='22px serif';for(const h of hs){const v=vis(h.x,h.y,30);if(v)ctx.fillText('❤️',v[0],v[1]+Math.sin(t*4+h.x)*3)}
-for(const box of chests){const v=vis(box.x,box.y,45);if(v){ctx.font='34px serif';ctx.fillText('🎁',v[0],v[1]);ctx.fillStyle='#ffd166';ctx.font='12px system-ui';ctx.fillText('E',v[0],v[1]+27)}}
+for(const box of chests){const v=vis(box.x,box.y,65);if(v){ctx.font='38px serif';ctx.fillText('🎁',v[0],v[1]);ctx.fillStyle='#ffd166';ctx.font='bold 13px system-ui';ctx.fillText(md(box.x,box.y)<100?'اضغط E لفتح الصندوق':'صندوق تطوير',v[0],v[1]+34)}}
 for(const e of en){const v=vis(e.x,e.y,e.boss?90:60);if(!v)continue;const T=e.T,x=v[0],y=v[1];
 {const fz=e.fz>0,ph=t*(e.g.alert?9:4)+e.x*.05,bb=fz?0:Math.sin(ph)*3,pu=fz?1:1+Math.sin(ph*2)*.06,bat=T.e==='🦇'&&!fz?1+Math.sin(t*25+e.x)*.3:1,hz=e.hit>0?1.25:1;
 
